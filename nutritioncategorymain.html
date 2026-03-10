@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Categories - NutritionXP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="nutritionstyle.css">
+</head>
+<body>
+ 
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1>Category name</h1>
+            <div class="breadcrumb">
+                <a href="nutritionmain.html">Home</a>
+                <span>/</span>
+                <span>Shop</span>
+            </div>
+        </div>
+
+        <div class="shop-container">
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar">
+                <div class="filters-header">
+                    <h2>Filters</h2>
+                    <button class="clear-filters" onclick="clearAllFilters()">Clear All</button>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="filter-group">
+                    <h3>Category</h3>
+                    <div class="filter-option">
+                        <input type="checkbox" id="protein" value="Protein" onchange="applyFilters()">
+                        <label for="protein">Protein Powder</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="preworkout" value="Pre-Workout" onchange="applyFilters()">
+                        <label for="preworkout">Pre-Workout</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="creatine" value="Creatine" onchange="applyFilters()">
+                        <label for="creatine">Creatine</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="bcaa" value="BCAA" onchange="applyFilters()">
+                        <label for="bcaa">BCAA</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="vitamins" value="Vitamins" onchange="applyFilters()">
+                        <label for="vitamins">Vitamins</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="fatburner" value="Fat Burner" onchange="applyFilters()">
+                        <label for="fatburner">Fat Burner</label>
+                    </div>
+                </div>
+
+                <!-- Price Range Filter -->
+                <div class="filter-group">
+                    <h3>Price Range</h3>
+                    <div class="price-inputs">
+                        <div class="price-input">
+                            <label>Min</label>
+                            <input type="number" id="minPrice" value="0" min="0" max="5000" onchange="applyFilters()">
+                        </div>
+                        <div class="price-input">
+                            <label>Max</label>
+                            <input type="number" id="maxPrice" value="5000" min="0" max="5000" onchange="applyFilters()">
+                        </div>
+                    </div>
+                    <div class="range-slider">
+                        <div class="range-progress" id="rangeProgress"></div>
+                        <input type="range" id="rangeMin" min="0" max="5000" value="0" oninput="updatePriceRange()">
+                        <input type="range" id="rangeMax" min="0" max="5000" value="5000" oninput="updatePriceRange()">
+                    </div>
+                </div>
+
+                <!-- Rating Filter -->
+                <div class="filter-group">
+                    <h3>Rating</h3>
+                    <div class="rating-filter">
+                        <div class="rating-option">
+                            <input type="radio" name="rating" id="rating5" value="5" onchange="applyFilters()">
+                            <label for="rating5">
+                                <span class="stars">★★★★★</span> & Up
+                            </label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" name="rating" id="rating4" value="4" onchange="applyFilters()">
+                            <label for="rating4">
+                                <span class="stars">★★★★</span> & Up
+                            </label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" name="rating" id="rating3" value="3" onchange="applyFilters()">
+                            <label for="rating3">
+                                <span class="stars">★★★</span> & Up
+                            </label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" name="rating" id="rating-all" value="0" checked onchange="applyFilters()">
+                            <label for="rating-all">All Ratings</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discount Filter -->
+                <div class="filter-group">
+                    <h3>Discount</h3>
+                    <div class="filter-option">
+                        <input type="checkbox" id="discount50" value="50" onchange="applyFilters()">
+                        <label for="discount50">50% or more</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="discount40" value="40" onchange="applyFilters()">
+                        <label for="discount40">40% or more</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="discount30" value="30" onchange="applyFilters()">
+                        <label for="discount30">30% or more</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="discount20" value="20" onchange="applyFilters()">
+                        <label for="discount20">20% or more</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="discount10" value="10" onchange="applyFilters()">
+                        <label for="discount10">10% or more</label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Products Section -->
+            <section class="products-section">
+                <div class="products-header">
+                    <div class="results-count" id="resultsCount">Showing 0 products</div>
+                    <select class="sort-dropdown" id="sortDropdown" onchange="applyFilters()">
+                        <option value="default">Sort by: Default</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Highest Rating</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be dynamically loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+<script src="nutritioncategoryscript.js"></script>
+
+
+</body>
+</html>

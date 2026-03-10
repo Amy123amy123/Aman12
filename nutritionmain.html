@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutritionXP – Zym Products</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="nutritionstyle.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script type="text/javascript">
+    // EmailJS initialization (optional - for automatic email sending)
+    // Get your public key from https://dashboard.emailjs.com/admin/account
+    // Replace 'YOUR_PUBLIC_KEY' with your actual key
+    (function() {
+      // Uncomment and add your key when you set up EmailJS
+       emailjs.init("5r-xHkvi726k1ATBN");
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="container">
+    <div class="headerimg">
+      <img src="https://instasize.com/api/image/b0e2426687abd8cb722c1532731ddab8925659a72793c6f6c6bd7e1fa1f1c8f3.png">
+    </div>
+    
+    <nav>
+      <input type="text"placeholder = "search">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <!-- <div ><a href="#" onclick="scrollToSection('products')">Shop</a></div> -->
+    
+      <select  style="background:rgba(11,11,15,.95);
+   color: white; width: 59px; border: none;font-size: 15px;">
+           <option >Shop</option>
+            <option> <a href="#" onclick="scrollToSection('categories'); closeMobileMenu();">
+            <i class="fas fa-bullseye"></i> Shop by category
+          </a>
+          ></option>
+            <option><a href="#" onclick="scrollToSection('categories'); closeMobileMenu();">
+            <i class="fas fa-info-circle"></i> Shop by brand
+          </a></option>
+          </select>
+
+      
+      <a href="#" onclick="scrollToSection('categories')">Goals</a>
+      <a href="#" onclick="scrollToSection('about')">About</a>
+      <a href="#" onclick="showPage('orders')">Orders</a>
+      <a href="#" onclick="scrollToSection('contact')">Contact</a>
+    </nav>
+    
+    
+    <div style="display:flex;align-items:center;gap:15px;">
+      <div class="cart-icon-wrapper" onclick="showPage('cart')">
+        <i class="fas fa-shopping-cart cart-icon"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+      <div class="burger-menu" id="burgerMenu" onclick="toggleMobileMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+  
+  <!-- MOBILE NAVIGATION -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay" onclick="closeMobileMenu()"></div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-header">
+      <h3>Menu</h3>
+      <button class="mobile-nav-close" onclick="closeMobileMenu()">×</button>
+    </div>
+    <a href="#" onclick="showPage('home'); closeMobileMenu();">
+      <i class="fas fa-home"></i> Home
+    </a>
+    <a href="#" onclick="scrollToSection('products'); closeMobileMenu();">
+      <i class="fas fa-shopping-bag"></i> Shop
+    </a>
+    <a href="#" onclick="scrollToSection('categories'); closeMobileMenu();">
+      <i class="fas fa-bullseye"></i> Goals
+    </a>
+    <a href="#" onclick="scrollToSection('about'); closeMobileMenu();">
+      <i class="fas fa-info-circle"></i> About
+    </a>
+    <a href="#" onclick="showPage('orders'); closeMobileMenu();">
+      <i class="fas fa-receipt"></i> Orders
+    </a>
+    <a href="#" onclick="scrollToSection('contact'); closeMobileMenu();">
+      <i class="fas fa-envelope"></i> Contact
+    </a>
+    <a href="#" onclick="showPage('cart'); closeMobileMenu();" class="cart-mobile">
+      <span><i class="fas fa-shopping-cart"></i> View Cart</span>
+      <span class="cart-count" id="mobileCartCount">0</span>
+    </a>
+  </div>
+
+  <!-- HOME PAGE -->
+  <div id="homePage" class="page active">
+    <!-- HERO SECTION - ORIGINAL -->
+    <section class="section full-home d-flex align-items-center aman" data-overlay-dark="1" data-jarallax data-speed="0.2" data-type="scale" id="home">
+      <div class="vc-bg-lines light lines-animate">
+        <span class="border-1"></span>
+        <span class="border-2"></span>
+        <span class="border-3"></span>
+        <span class="border-4"></span>
+        <span class="border-5"></span>
+        <span class="border-6"></span>
+        <span class="border-7"></span>
+      </div>
+      <h3 style="text-align: center; margin-top: 100px; color: white; text-shadow: 5px 5px 10px black;font-size: 90px;">Delivering Only 100%</h3>
+      <h3 style="text-align: center; color: white; text-shadow: 5px 5px 10px black;font-size: 50px; margin-top: -20px;">Genuine Supplements</h3>
+    </section>
+
+    <!-- CARD VIEW: BEST SELLING PRODUCTS -->
+    <section class="section container" id="products">
+      <h2 style="text-align:center;">Best Selling Products</h2>
+      <div class="card-grid" id="bestSellers"></div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="section container aman2" style="text-align: center; background: radial-gradient(circle at top, #784b2b, #0b0f14);">
+      <h2>Product Gallery</h2>
+      <p>Real athletes. Real results. Real performance.</p>
+      
+      <section class="gallerysection">
+        <article class="gallery">
+          <img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=400" alt="guitar player at concert" />
+          <img src="https://images.unsplash.com/photo-1579722820308-d74e571900a9?w=400" alt="duo singing" />
+          <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400" alt="crowd cheering" />
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400" alt="singer performing" />
+          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400" alt="singer fistbumping crowd" />
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400" alt="man with a guitar singing" />
+          <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400" alt="crowd looking at a lighted stage" />
+          <img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=400" alt="woman singing on stage" />
+        </article>
+      </section>
+    </section>
+
+    <!-- SHOP BY CATEGORY -->
+    <section class="section container" id="categories">
+      <h2 style="text-align:center;">Shop by category</h2>
+      <div class="scroller" id="categoriesScroll"></div>
+    </section>
+
+    <!-- SEASON'S BESTSELLERS - ORIGINAL -->
+    <div class="container swiper " style="max-width: 1400px;"">
+      <h2 style="text-align: center;">Season's Bestsellers!</h2>
+      <div class="wrapper">
+        <div class="card-list swiper-wrapper" id="seasonBestsellers"></div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-slide-button swiper-button-prev"></div>
+        <div class="swiper-slide-button swiper-button-next"></div>
+      </div>
+    </div>
+
+    <!-- BRANDS SECTION - ORIGINAL -->
+    <section class="brand-section" id="brands">
+      <h2>Choose By Brands</h2>
+      <div class="brand-slider" id="slider"></div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="why-choose" id="about">
+      <h2>Why Choose NutritionXP?</h2>
+      <div class="features">
+        <div class="feature">
+          <img src="https://cdn-icons-png.flaticon.com/512/679/679720.png" />
+          <h4>Freeshipping</h4>
+          <p>Free PAN India Shipping.</p>
+        </div>
+        <div class="feature">
+          <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" />
+          <h4>24/7 Friendly Support</h4>
+          <p>Our support team always ready for you 7 days a week.</p>
+        </div>
+        <div class="feature">
+          <img src="https://cdn-icons-png.flaticon.com/512/891/891462.png" />
+          <h4>7 Days Easy Exchange</h4>
+          <p>Product Exchange is Eligible Within 7 Days of Delivery.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+      <div class="footer-grid">
+        <div>
+          <h3>Contact Us</h3>
+          <div class="contact-icons">
+            <i class="fab fa-x-twitter"></i>
+            <i class="fab fa-linkedin-in"></i>
+            <i class="fab fa-youtube"></i>
+            <i class="fab fa-twitch"></i>
+          </div>
+          <div class="contact-item"><i class="fa fa-phone"></i>7973079323</div>
+          <div class="contact-item"><i class="fa fa-phone"></i>nutritionxpmohali@gmail.com</div>
+          <div class="contact-item"><i class="fa fa-location-dot"></i> SCF 13, 1st Floor, Sector 64<br>Phase 10, Mohali - 160064</div>
+          <div class="logo">
+            <div class="logo-box">
+              <img src="https://instasize.com/api/image/b0e2426687abd8cb722c1532731ddab8925659a72793c6f6c6bd7e1fa1f1c8f3.png">
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <div class="quick-links">
+            <a href="#" onclick="showPage('home')">Home</a>
+            <a href="#">Gallery</a>
+            <a href="#">About</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Policies</a>
+          </div>
+        </div>
+        <div class="form">
+          <h3>Send Us A Message</h3>
+          <small>Kindly fill this form. Average response is within 24hrs</small>
+          <input type="text" placeholder="Jane Smith">
+          <input type="email" placeholder="jane@framer.com">
+          <select>
+            <option>Select...</option>
+            <option>Support</option>
+            <option>Sales</option>
+          </select>
+          <textarea rows="3" placeholder="jane@framer.com"></textarea>
+          <button>Submit</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PRODUCT DETAIL PAGE -->
+  <div id="detailPage" class="page">
+    <div class="product-detail-container">
+      <a class="back-btn" onclick="showPage('home')">
+        <i class="fas fa-arrow-left"></i> Back to Products
+      </a>
+      <div class="product-detail-grid">
+        <div>
+          <img id="detailImage" class="product-image-main" src="" alt="Product">
+        </div>
+        <div class="product-info">
+          <span id="detailCategory" class="product-category"></span>
+          <h1 id="detailName"></h1>
+          <div id="detailPrice" class="product-price"></div>
+          <p class="product-description" id="detailDescription"></p>
+          <ul class="product-features">
+            <li><i class="fas fa-check-circle"></i> 100% Authentic Product</li>
+            <li><i class="fas fa-check-circle"></i> Free Shipping on orders above ₹999</li>
+            <li><i class="fas fa-check-circle"></i> Easy 7-day return policy</li>
+            <li><i class="fas fa-check-circle"></i> Secure payment options</li>
+          </ul>
+          <div class="quantity-selector">
+            <span>Quantity:</span>
+            <button onclick="changeDetailQuantity(-1)">-</button>
+            <span id="detailQuantity">1</span>
+            <button onclick="changeDetailQuantity(1)">+</button>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCartFromDetail()">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART PAGE -->
+  <div id="cartPage" class="page">
+    <div class="cart-page-container">
+      <a class="back-btn" onclick="showPage('home')">
+        <i class="fas fa-arrow-left"></i> Continue Shopping
+      </a>
+      <h2 class="cart-page-title">Shopping Cart</h2>
+      <div id="cartPageContent"></div>
+    </div>
+  </div>
+
+  <!-- ORDER HISTORY PAGE -->
+  <div id="ordersPage" class="page">
+    <div class="order-history-container">
+      <a class="back-btn" onclick="showPage('home')">
+        <i class="fas fa-arrow-left"></i> Back to Home
+      </a>
+      <h2 class="order-history-title">Order History</h2>
+      <div id="orderHistoryContent"></div>
+    </div>
+  </div>
+
+  <!-- EMAIL NOTIFICATION POPUP -->
+  <div class="notification-overlay" id="notificationOverlay"></div>
+  <div class="notification-popup" id="notificationPopup">
+    <i class="fas fa-check-circle"></i>
+    <h3>Order Placed Successfully!</h3>
+    <p>Your order details have been sent to <strong>asb.asb.asbgfd@gmail.com</strong>. We will contact you shortly to confirm your order.</p>
+    <button class="card-button" onclick="closeNotification()" style="width:100%;padding:15px;">Continue Shopping</button>
+  </div>
+
+  <!-- Linking Swiper script -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script src="script.js"></script>
+  <script src="category-products.js"></script>
+
+</body>
+</html>
